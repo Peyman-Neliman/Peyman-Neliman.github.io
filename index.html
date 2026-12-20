@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Peyman Neliman: Zero-dependency Python CLIs, MCP diagnostics & deterministic local LLM tooling.">
+  <title>Peyman Neliman | Open-Source CLI Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2339c5cf' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='26' font-weight='700' fill='%2358a6ff'%3EPN%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-elevated: #1c222b;
+      --border: #30363d;
+      --border-strong: #3d4753;
+      --text: #e6edf3;
+      --text-strong: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-cyan: #39c5cf;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --green: #3fb950;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --font-mono: "Cascadia Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --text-h2: 1.5rem;
+      --text-body: 0.96875rem;
+      --text-sm: 0.84375rem;
+      --radius: 12px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 14% -8%, rgba(57, 197, 207, 0.12), transparent 64%),
+        radial-gradient(760px 380px at 88% -12%, rgba(88, 166, 255, 0.12), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-size: var(--text-body);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 160ms var(--ease-out);
+    }
+
+    a:hover {
+      color: var(--accent-cyan);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 17, 23, 0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(48, 54, 61, 0.72);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-strong);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand:hover {
+      color: var(--text-strong);
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(57, 197, 207, 0.18), rgba(88, 166, 255, 0.22));
+      border: 1px solid rgba(88, 166, 255, 0.45);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-strong);
+    }
+
+    /* Masthead header */
+    .masthead {
+      padding: 44px 0 32px;
+    }
+
+    .masthead-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar-ring {
+      flex: 0 0 auto;
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #162231 0%, #0d1117 100%);
+      border: 1px solid rgba(57, 197, 207, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      display: grid;
+      place-items: center;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      color: var(--text-strong);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .masthead-subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: var(--text-body);
+      max-width: 62ch;
+    }
+
+    /* Sections */
+    .section {
+      padding: 20px 0 44px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--text-strong);
+      font-size: var(--text-h2);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+
+    /* Project showcase grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .tool-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .tool-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 22px 22px 20px;
+      flex: 1 1 auto;
+    }
+
+    .tool-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tool-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: var(--text-h2);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .tool-title a {
+      color: var(--text-strong);
+    }
+
+    .tool-title a:hover {
+      color: var(--accent);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badges img {
+      display: block;
+      height: 20px;
+    }
+
+    .tool-desc {
+      margin: 0;
+      color: var(--text);
+      font-size: var(--text-body);
+    }
+
+    .tool-points {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+
+    .tool-points li + li {
+      margin-top: 4px;
+    }
+
+    /* Demo GIF button trigger */
+    .demo-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      cursor: zoom-in;
+      overflow: hidden;
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .demo-trigger:hover {
+      border-color: var(--accent);
+    }
+
+    .demo-trigger img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1050 / 600;
+      object-fit: contain;
+      background: var(--bg);
+    }
+
+    .demo-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+
+    /* Copyable pip install bar */
+    .install-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px 9px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: auto;
+    }
+
+    .install-code {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-strong);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .install-code::-webkit-scrollbar {
+      display: none;
+    }
+
+    .install-prompt {
+      color: var(--accent-cyan);
+      user-select: none;
+      margin-right: 8px;
+    }
+
+    .copy-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-strong);
+    }
+
+    .copy-btn[data-copied="true"] {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(63, 185, 80, 0.12);
+    }
+
+    .tool-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    .tool-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Coming next list (clean typographic split, no nested boxes) */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .roadmap-item {
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .roadmap-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .roadmap-name {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    .roadmap-stack {
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+    }
+
+    .roadmap-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Lightbox dialog for crisp full-size GIF inspection */
+    dialog.demo-dialog {
+      max-width: min(1090px, 94vw);
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+
+    dialog.demo-dialog::backdrop {
+      background: rgba(1, 4, 9, 0.8);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-strong);
+    }
+
+    .dialog-close {
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .dialog-close:hover {
+      border-color: var(--accent);
+      color: var(--text-strong);
+    }
+
+    .dialog-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .tools-grid,
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .masthead {
+        padding: 28px 0 22px;
+      }
+
+      .masthead-row {
+        align-items: flex-start;
+      }
+
+      .avatar-ring {
+        width: 56px;
+        height: 56px;
+        border-radius: 13px;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .tool-body {
+        padding: 18px 16px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .tool-card,
+      .demo-trigger,
+      .copy-btn,
+      .dialog-close,
+      a {
+        transition: none;
+      }
+
+      .tool-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">PN</span>
+        <span>Peyman Neliman</span>
+      </a>
+      <div class="nav-links">
+        <a href="#packages">Packages</a>
+        <a href="#coming-next">Coming next</a>
+        <a href="https://github.com/Peyman-Neliman" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pypi.org/user/PeymaNR91/" target="_blank" rel="noopener noreferrer">PyPI</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="masthead">
+    <div class="container">
+      <div class="masthead-row">
+        <div class="avatar-ring" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="56" height="56" rx="12" stroke="#39c5cf" stroke-width="2.5" stroke-opacity="0.75"/>
+            <text x="32" y="41" text-anchor="middle" font-family="Cascadia Mono,Segoe UI,monospace" font-size="24" font-weight="700" fill="#58a6ff">PN</text>
+          </svg>
+        </div>
+        <div>
+          <h1>Peyman Neliman</h1>
+          <p class="masthead-subtitle">Zero-dependency Python CLIs, MCP diagnostics &amp; deterministic local LLM tooling.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="packages" class="section" aria-labelledby="packages-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="packages-heading">Published Python CLIs</h2>
+          <p class="section-note">Stdlib-only, read-only by default, MIT licensed, Python 3.10+</p>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div class="tool-body">
+              <div class="tool-header">
+                <h3 class="tool-title">
+                  <a href="https://github.com/Peyman-Neliman/win-mcp-doctor" target="_blank" rel="noopener noreferrer">win-mcp-doctor</a>
+                </h3>
+                <div class="badges">
+                  <a href="https://pypi.org/project/win-mcp-doctor/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/pypi/v/win-mcp-doctor?style=flat-square&amp;color=58a6ff&amp;labelColor=21262d" alt="win-mcp-doctor PyPI version" loading="lazy">
+                  </a>
+                  <a href="https://github.com/Peyman-Neliman/win-mcp-doctor/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/github/actions/workflow/status/Peyman-Neliman/win-mcp-doctor/ci.yml?style=flat-square&amp;label=CI&amp;labelColor=21262d" alt="win-mcp-doctor CI status" loading="lazy">
+                  </a>
+                </div>
+              </div>
+
+              <p class="tool-desc">
+                Read-only Windows diagnostics and SARIF 2.1.0 linter for local Model Context Protocol (MCP) configs and logs across Google Antigravity and Claude Desktop.
+              </p>
+
+              <button
+                type="button"
+                class="demo-trigger"
+                data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/win-mcp-doctor/main/examples/demo.gif"
+                data-demo-title="win-mcp-doctor v0.1.0 terminal demo"
+                aria-label="Expand win-mcp-doctor terminal demo GIF"
+              >
+                <img
+                  src="https://raw.githubusercontent.com/Peyman-Neliman/win-mcp-doctor/main/examples/demo.gif"
+                  alt="win-mcp-doctor terminal demo showing clean PASS audit and broken config diagnostics with automatic secret redaction"
+                  width="1050"
+                  height="534"
+                >
+                <span class="demo-caption">
+                  <span>10s verbatim CLI demo</span>
+                  <span>Click to expand</span>
+                </span>
+              </button>
+
+              <ul class="tool-points">
+                <li>Detects Windows backslash escapes, BOM/JSON issues, relative paths, <code>npx.cmd</code> shims, deprecated <code>/sse</code>, and cross-client drift (<code>MCP001</code>-<code>MCP008</code>).</li>
+                <li>Never executes configured server commands and automatically redacts detected secrets before emitting <code>table</code>, <code>json</code>, or <code>sarif</code>.</li>
+              </ul>
+
+              <div class="install-bar">
+                <code class="install-code"><span class="install-prompt" aria-hidden="true">$</span>pip install win-mcp-doctor</code>
+                <button type="button" class="copy-btn" data-copy="pip install win-mcp-doctor" aria-label="Copy pip install win-mcp-doctor">
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+
+              <div class="tool-links">
+                <a href="https://github.com/Peyman-Neliman/win-mcp-doctor" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+                <a href="https://pypi.org/project/win-mcp-doctor/" target="_blank" rel="noopener noreferrer">PyPI package</a>
+                <a href="https://github.com/Peyman-Neliman/win-mcp-doctor/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">v0.1.0 release</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-body">
+              <div class="tool-header">
+                <h3 class="tool-title">
+                  <a href="https://github.com/Peyman-Neliman/vram-sizer" target="_blank" rel="noopener noreferrer">vram-sizer</a>
+                </h3>
+                <div class="badges">
+                  <a href="https://pypi.org/project/vram-sizer/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/pypi/v/vram-sizer?style=flat-square&amp;color=39c5cf&amp;labelColor=21262d" alt="vram-sizer PyPI version" loading="lazy">
+                  </a>
+                  <a href="https://github.com/Peyman-Neliman/vram-sizer/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/github/actions/workflow/status/Peyman-Neliman/vram-sizer/ci.yml?style=flat-square&amp;label=CI&amp;labelColor=21262d" alt="vram-sizer CI status" loading="lazy">
+                  </a>
+                </div>
+              </div>
+
+              <p class="tool-desc">
+                Deterministic offline CLI for estimating local LLM VRAM budgets, GQA/MHA KV-cache growth, and exact safe context headroom across FP16, Q8, and Q4 quantizations.
+              </p>
+
+              <button
+                type="button"
+                class="demo-trigger"
+                data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/vram-sizer/main/examples/demo.gif"
+                data-demo-title="vram-sizer v0.1.0 terminal demo"
+                aria-label="Expand vram-sizer terminal demo GIF"
+              >
+                <img
+                  src="https://raw.githubusercontent.com/Peyman-Neliman/vram-sizer/main/examples/demo.gif"
+                  alt="vram-sizer terminal demo showing eval OOM risk at 32k FP16 KV-cache and matrix scaling with Q8 KV-cache fitting up to 50,949 tokens"
+                  width="1050"
+                  height="654"
+                >
+                <span class="demo-caption">
+                  <span>10s verbatim CLI demo</span>
+                  <span>Click to expand</span>
+                </span>
+              </button>
+
+              <ul class="tool-points">
+                <li>Computes closed-form <code>max_safe_context</code> and <code>eval</code> / <code>matrix</code> headroom tables before downloading multi-gigabyte weights.</li>
+                <li>Ships 10 open-weight presets plus local HuggingFace <code>config.json</code> parsing, JSON output, and CI-ready <code>--vram-limit</code> exit codes.</li>
+              </ul>
+
+              <div class="install-bar">
+                <code class="install-code"><span class="install-prompt" aria-hidden="true">$</span>pip install vram-sizer</code>
+                <button type="button" class="copy-btn" data-copy="pip install vram-sizer" aria-label="Copy pip install vram-sizer">
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+
+              <div class="tool-links">
+                <a href="https://github.com/Peyman-Neliman/vram-sizer" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+                <a href="https://pypi.org/project/vram-sizer/" target="_blank" rel="noopener noreferrer">PyPI package</a>
+                <a href="https://github.com/Peyman-Neliman/vram-sizer/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">v0.1.0 release</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="coming-next" class="section" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="roadmap-heading">Coming next</h2>
+          <p class="section-note">Queued in the open-source roadmap</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-item">
+            <div class="roadmap-top">
+              <h3 class="roadmap-name">specdiff-audit</h3>
+              <span class="roadmap-stack">Python / PyPI</span>
+            </div>
+            <p class="roadmap-desc">
+              Deterministic structured document and spec diff CLI comparing JSON, YAML, CSV, Markdown tables, and PDF revisions with numeric tolerances and audit-ready JSON, Markdown, and SARIF reports.
+            </p>
+          </article>
+
+          <article class="roadmap-item">
+            <div class="roadmap-top">
+              <h3 class="roadmap-name">lean-biz-ui</h3>
+              <span class="roadmap-stack">HTML5 / CSS3 / npm</span>
+            </div>
+            <p class="roadmap-desc">
+              Zero-dependency accessible RTL and LTR commerce and document UI blocks (invoices, pricing tables, voucher redemption cards, and checkout summaries) validated for WCAG AA contrast.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Peyman Neliman. Open-source software under the MIT License.</span>
+      <div class="footer-links">
+        <a href="https://github.com/Peyman-Neliman" target="_blank" rel="noopener noreferrer">GitHub (@Peyman-Neliman)</a>
+        <a href="https://pypi.org/user/PeymaNR91/" target="_blank" rel="noopener noreferrer">PyPI Profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="demo-dialog" class="demo-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar">
+      <span id="dialog-title">Terminal demo</span>
+      <button type="button" class="dialog-close" id="dialog-close">Close</button>
+    </div>
+    <img id="dialog-img" class="dialog-img" src="" alt="">
+  </dialog>
+
+  <span id="copy-live-region" class="sr-only" aria-live="polite"></span>
+
+  <script>
+    (function () {
+      var liveRegion = document.getElementById("copy-live-region");
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) { resolve(); } else { reject(new Error("Copy failed")); }
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cmd = btn.getAttribute("data-copy") || "";
+          var label = btn.querySelector(".copy-label");
+          copyText(cmd).then(function () {
+            btn.setAttribute("data-copied", "true");
+            if (label) { label.textContent = "Copied"; }
+            if (liveRegion) { liveRegion.textContent = "Copied command: " + cmd; }
+            window.setTimeout(function () {
+              btn.removeAttribute("data-copied");
+              if (label) { label.textContent = "Copy"; }
+            }, 1800);
+          }).catch(function () {
+            if (liveRegion) { liveRegion.textContent = "Unable to copy automatically."; }
+          });
+        });
+      });
+
+      var dialog = document.getElementById("demo-dialog");
+      var dialogImg = document.getElementById("dialog-img");
+      var dialogTitle = document.getElementById("dialog-title");
+      var dialogClose = document.getElementById("dialog-close");
+
+      if (dialog && typeof dialog.showModal === "function") {
+        document.querySelectorAll(".demo-trigger").forEach(function (trigger) {
+          trigger.addEventListener("click", function () {
+            var src = trigger.getAttribute("data-demo-src") || "";
+            var title = trigger.getAttribute("data-demo-title") || "Terminal demo";
+            var img = trigger.querySelector("img");
+            dialogTitle.textContent = title;
+            dialogImg.src = src;
+            dialogImg.alt = img ? img.alt : title;
+            dialog.showModal();
+          });
+        });
+
+        dialogClose.addEventListener("click", function () {
+          dialog.close();
+        });
+
+        dialog.addEventListener("click", function (event) {
+          if (event.target === dialog) {
+            dialog.close();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
