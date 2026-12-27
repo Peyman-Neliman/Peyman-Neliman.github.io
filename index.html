@@ -727,14 +727,14 @@
               </div>
 
               <p class="tool-desc">
-                Read-only Windows diagnostics and SARIF 2.1.0 linter for local Model Context Protocol (MCP) configs, shims, WSL wrappers, and logs across Google Antigravity and Claude Desktop.
+                Read-only Windows diagnostics and SARIF 2.1.0 linter for local Model Context Protocol (MCP) configs, shims, non-existent <code>npx</code> packages, WSL path traps, and logs across Google Antigravity and Claude Desktop.
               </p>
 
               <button
                 type="button"
                 class="demo-trigger"
                 data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/win-mcp-doctor/main/examples/demo.gif"
-                data-demo-title="win-mcp-doctor v0.1.2 terminal demo"
+                data-demo-title="win-mcp-doctor v0.2.0 terminal demo"
                 aria-label="Expand win-mcp-doctor terminal demo GIF"
               >
                 <img
@@ -750,8 +750,8 @@
               </button>
 
               <ul class="tool-points">
-                <li>Detects Windows backslash escapes, BOM/JSON issues, NVM/Scoop/Winget/pnpm/bun shims, <code>wsl.exe</code> wrappers, and cross-client drift (<code>MCP001</code>-<code>MCP008</code>).</li>
-                <li>Never executes configured server commands and automatically redacts detected secrets across <code>table</code>, <code>json</code>, and <code>sarif</code>.</li>
+                <li>Detects Windows backslash escapes, BOM/JSON issues, NVM/Scoop/Winget/pnpm/bun shims, non-existent Python-only <code>npx</code> MCP packages, Windows/WSL path traps, and cross-client drift (<code>MCP001</code>-<code>MCP009</code>).</li>
+                <li>Strictly offline (never probes UNC/WSL network shares or runs commands) with automatic secret and home-path redaction across <code>table</code>, <code>json</code>, and <code>sarif</code>.</li>
               </ul>
 
               <div class="install-bar">
@@ -764,7 +764,7 @@
               <div class="tool-links">
                 <a href="https://github.com/Peyman-Neliman/win-mcp-doctor" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://pypi.org/project/win-mcp-doctor/" target="_blank" rel="noopener noreferrer">PyPI</a>
-                <a href="https://github.com/Peyman-Neliman/win-mcp-doctor/releases/tag/v0.1.2" target="_blank" rel="noopener noreferrer">v0.1.2 release</a>
+                <a href="https://github.com/Peyman-Neliman/win-mcp-doctor/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">v0.2.0 release</a>
               </div>
             </div>
           </article>
@@ -845,14 +845,14 @@
               </div>
 
               <p class="tool-desc">
-                Offline, read-only CLI auditing MCP <code>tools/list</code> JSON payloads and server configs for tool-schema token bloat, verbose descriptions, deep parameter trees, and context budget thresholds.
+                Offline, read-only CLI auditing MCP <code>tools/list</code> payloads, connector/plugin skill injections, and server configs for token bloat, unbounded retrieval schemas, and context budget thresholds.
               </p>
 
               <button
                 type="button"
                 class="demo-trigger"
                 data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/mcp-schema-budget/main/examples/demo.gif"
-                data-demo-title="mcp-schema-budget v0.1.1 terminal demo"
+                data-demo-title="mcp-schema-budget v0.2.0 terminal demo"
                 aria-label="Expand mcp-schema-budget terminal demo GIF"
               >
                 <img
@@ -869,8 +869,8 @@
               </button>
 
               <ul class="tool-points">
-                <li>Flags total budget overflow, per-tool bloat, verbose descriptions, deep/wide schemas, duplicates, and context-window share (<code>MTB001</code>-<code>MTB006</code>).</li>
-                <li>Supports raw <code>tools/list</code>, JSON-RPC 2.0 envelopes, multi-server catalogs, and <code>mcpServers</code> configs with <code>table</code>, <code>json</code>, and <code>sarif</code> output.</li>
+                <li>Flags budget overflow, per-tool bloat, verbose descriptions, deep schemas, auto-injected connector/plugin skill bloat, and unbounded bulk-retrieval tools (<code>MTB001</code>-<code>MTB008</code>).</li>
+                <li>Supports raw <code>tools/list</code>, JSON-RPC 2.0, connector/plugin skill catalogs, and <code>mcpServers</code> configs with <code>table</code>, <code>json</code>, and <code>sarif</code> output.</li>
               </ul>
 
               <div class="install-bar">
@@ -883,7 +883,7 @@
               <div class="tool-links">
                 <a href="https://github.com/Peyman-Neliman/mcp-schema-budget" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://pypi.org/project/mcp-schema-budget/" target="_blank" rel="noopener noreferrer">PyPI</a>
-                <a href="https://github.com/Peyman-Neliman/mcp-schema-budget/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer">v0.1.1 release</a>
+                <a href="https://github.com/Peyman-Neliman/mcp-schema-budget/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">v0.2.0 release</a>
               </div>
             </div>
           </article>
@@ -1025,14 +1025,14 @@
               </div>
 
               <p class="tool-desc">
-                Read-only linter for repository coding-agent rule files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursorrules</code>, <code>copilot-instructions.md</code>) checking token budgets, broken local links, and directive conflicts.
+                Read-only linter for repository coding-agent rule files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursorrules</code>, <code>copilot-instructions.md</code>) checking token budgets, broken links, opt-in global conflicts, and subagent polling loops.
               </p>
 
               <button
                 type="button"
                 class="demo-trigger"
                 data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/rulesmd-lint/main/examples/demo.gif"
-                data-demo-title="rulesmd-lint v0.1.1 terminal demo"
+                data-demo-title="rulesmd-lint v0.2.0 terminal demo"
                 aria-label="Expand rulesmd-lint terminal demo GIF"
               >
                 <img
@@ -1049,8 +1049,8 @@
               </button>
 
               <ul class="tool-points">
-                <li>Detects broken local doc links, token/line bloat, leaked secrets or home paths, cross-file tool conflicts, unclosed fences, and unsafe shell directives (<code>RMD001</code>-<code>RMD007</code>).</li>
-                <li>Strictly scoped to <code>--root</code> (never walks outside the repo) with <code>table</code>, <code>json</code>, and <code>sarif</code> output for PR gates.</li>
+                <li>Detects broken links, token/line bloat, leaked secrets or home paths, opt-in global-vs-local conflicts, subagent polling/re-read loops, and unsafe directives (<code>RMD001</code>-<code>RMD009</code>).</li>
+                <li>Strictly scoped to <code>--root</code> by default (global checks require explicit <code>--global-file</code> / <code>--discover-global</code>) with <code>table</code>, <code>json</code>, and <code>sarif</code> output.</li>
               </ul>
 
               <div class="install-bar">
@@ -1063,7 +1063,7 @@
               <div class="tool-links">
                 <a href="https://github.com/Peyman-Neliman/rulesmd-lint" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://pypi.org/project/rulesmd-lint/" target="_blank" rel="noopener noreferrer">PyPI</a>
-                <a href="https://github.com/Peyman-Neliman/rulesmd-lint/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer">v0.1.1 release</a>
+                <a href="https://github.com/Peyman-Neliman/rulesmd-lint/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">v0.2.0 release</a>
               </div>
             </div>
           </article>
