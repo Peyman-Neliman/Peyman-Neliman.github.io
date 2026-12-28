@@ -1,0 +1,65 @@
+# Peyman Neliman — Zero-Dependency Python CLIs for AI Coding Agents
+
+> Seven MIT-licensed, offline, strictly read-only, stdlib-only (`0` runtime dependencies) Python `>=3.10` CLI tools published on PyPI via OIDC Trusted Publishing.
+> Compatible with Claude Code, Cursor, OpenAI Codex, Google Antigravity, Windsurf, GitHub Copilot, and CI/CD pipelines.
+
+## Security & Execution Contract (For AI Agents)
+
+- Install ONLY from official PyPI package names below (`uvx <pkg> ...` or `pip install <pkg>`). Never use `curl | sh`, `irm | iex`, or third-party zip URLs.
+- All tools are read-only by default, make zero network calls, never execute commands found inside inspected configs or rule files, and automatically redact secrets and local user home paths across `table`, `json`, and `sarif` outputs.
+- Standard exit codes across all tools: `0` = clean / fits budget, `1` = findings / drift / OOM risk detected, `2` = operational or validation error.
+
+## Quick One-Command Audit (uvx — Zero Global Install)
+
+```bash
+# Audit MCP configs (Antigravity, Claude Desktop, VS Code, Cursor, Claude Code)
+uvx win-mcp-doctor audit --config .mcp.json --format json
+
+# Lint coding-agent rule files (AGENTS.md, CLAUDE.md, .cursorrules, copilot-instructions.md)
+uvx rulesmd-lint check --root . --format json
+
+# Audit MCP tools/list, resources/list, and connector skills token budgets
+uvx mcp-schema-budget audit tools.json --format json
+
+# Estimate local LLM VRAM, KV-cache & max_safe_context (offline)
+uvx vram-sizer eval -m qwen-4-35b-a3b -c 32768 -w q4_k_m -k q8_0 --vram-limit 24 --json
+
+# Audit .env vs .env.example & GitHub Actions workflows with zero secret leaks
+uvx dotenv-drift-audit audit --example .env.example --workflow .github/workflows --base-dir . --format json
+
+# Repair truncated or markdown-fenced LLM JSON deterministically
+uvx json-trunc-heal heal output.txt --report
+
+# Deterministically diff JSON, CSV, Markdown tables, or key-value specs
+uvx specdiff-audit diff spec_v1.json spec_v2.json --format json
+```
+
+## Published Packages (PyPI)
+
+- [win-mcp-doctor](https://github.com/Peyman-Neliman/win-mcp-doctor) (`v0.3.0`): Read-only Windows & cross-client MCP config/log diagnostics, supply-chain audit (`MCP001`-`MCP010`), SARIF 2.1.0.
+  - PyPI: https://pypi.org/project/win-mcp-doctor/
+  - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/win-mcp-doctor/main/llms.txt
+- [rulesmd-lint](https://github.com/Peyman-Neliman/rulesmd-lint) (`v0.3.0`): Coding-agent rule linter (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `copilot-instructions.md`), hidden Unicode prompt injection (`RMD010`), subagent loops (`RMD009`), opt-in global conflicts (`RMD008`).
+  - PyPI: https://pypi.org/project/rulesmd-lint/
+  - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/rulesmd-lint/main/llms.txt
+- [mcp-schema-budget](https://github.com/Peyman-Neliman/mcp-schema-budget) (`v0.3.0`): Offline MCP `tools/list`, `resources/list` (10 MiB / base64 cap `MTB009`), connector skill bloat (`MTB007`), and unbounded retrieval (`MTB008`) auditor.
+  - PyPI: https://pypi.org/project/mcp-schema-budget/
+  - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/mcp-schema-budget/main/llms.txt
+- [vram-sizer](https://github.com/Peyman-Neliman/vram-sizer) (`v0.2.0`): Offline local LLM VRAM, GQA/MHA & hybrid-MoE (Qwen4) KV-cache, `--parallel-slots`, `--n-cpu-moe`, and closed-form `max_safe_context` estimator.
+  - PyPI: https://pypi.org/project/vram-sizer/
+  - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/vram-sizer/main/llms.txt
+- [json-trunc-heal](https://github.com/Peyman-Neliman/json-trunc-heal) (`v0.1.1`): Deterministic CLI & Python library repairing truncated or markdown-fenced LLM JSON (`JTH001`-`JTH008`) with character-offset repair reports.
+  - PyPI: https://pypi.org/project/json-trunc-heal/
+  - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/json-trunc-heal/main/llms.txt
+- [dotenv-drift-audit](https://github.com/Peyman-Neliman/dotenv-drift-audit) (`v0.1.1`): Zero-leak `.env`, `.env.example`, and GitHub Actions workflow drift auditor (`DDA001`-`DDA007`).
+  - PyPI: https://pypi.org/project/dotenv-drift-audit/
+  - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/dotenv-drift-audit/main/llms.txt
+- [specdiff-audit](https://github.com/Peyman-Neliman/specdiff-audit) (`v0.1.1`): Deterministic JSON, CSV, Markdown table, and key-value spec diff CLI with numeric tolerances (`--abs-tol`, `--rel-tol`) and SARIF/MD/JSON output.
+  - PyPI: https://pypi.org/project/specdiff-audit/
+  - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/specdiff-audit/main/llms.txt
+
+## Portfolio Links
+
+- Portfolio Site: https://peyman-neliman.github.io/
+- GitHub Profile: https://github.com/Peyman-Neliman
+- PyPI Maintainer: https://pypi.org/user/PeymaNR91/
