@@ -36,13 +36,13 @@ uvx specdiff-audit diff spec_v1.json spec_v2.json --format json
 
 ## Published Packages (PyPI)
 
-- [win-mcp-doctor](https://github.com/Peyman-Neliman/win-mcp-doctor) (`v0.3.0`): Read-only Windows & cross-client MCP config/log diagnostics, supply-chain audit (`MCP001`-`MCP010`), SARIF 2.1.0.
+- [win-mcp-doctor](https://github.com/Peyman-Neliman/win-mcp-doctor) (`v0.4.0`): Read-only Windows & cross-client MCP config/log diagnostics, remote-trust & browser-harvest / config-link guard (`MCP001`-`MCP011`), SARIF 2.1.0.
   - PyPI: https://pypi.org/project/win-mcp-doctor/
   - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/win-mcp-doctor/main/llms.txt
-- [rulesmd-lint](https://github.com/Peyman-Neliman/rulesmd-lint) (`v0.3.0`): Coding-agent rule linter (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `copilot-instructions.md`), hidden Unicode prompt injection (`RMD010`), subagent loops (`RMD009`), opt-in global conflicts (`RMD008`).
+- [rulesmd-lint](https://github.com/Peyman-Neliman/rulesmd-lint) (`v0.4.0`): Coding-agent rule & Agent Skill linter (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `.cursorrules`, `llms.txt`), supply-chain hazards (`RMD011`), hidden Unicode prompt injection (`RMD010`), subagent loops (`RMD009`).
   - PyPI: https://pypi.org/project/rulesmd-lint/
   - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/rulesmd-lint/main/llms.txt
-- [mcp-schema-budget](https://github.com/Peyman-Neliman/mcp-schema-budget) (`v0.3.0`): Offline MCP `tools/list`, `resources/list` (10 MiB / base64 cap `MTB009`), connector skill bloat (`MTB007`), and unbounded retrieval (`MTB008`) auditor.
+- [mcp-schema-budget](https://github.com/Peyman-Neliman/mcp-schema-budget) (`v0.4.0`): Offline MCP `tools/list`, `resources/list` (`MTB009`), Markdown `SKILL.md` / `llms.txt` budget & Skill-vs-MCP overlap (`MTB010`), connector skill bloat (`MTB007`), and unbounded retrieval (`MTB008`) auditor.
   - PyPI: https://pypi.org/project/mcp-schema-budget/
   - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/mcp-schema-budget/main/llms.txt
 - [vram-sizer](https://github.com/Peyman-Neliman/vram-sizer) (`v0.2.0`): Offline local LLM VRAM, GQA/MHA & hybrid-MoE (Qwen4) KV-cache, `--parallel-slots`, `--n-cpu-moe`, and closed-form `max_safe_context` estimator.

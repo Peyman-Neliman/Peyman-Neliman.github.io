@@ -815,7 +815,7 @@
                 type="button"
                 class="demo-trigger"
                 data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/win-mcp-doctor/main/examples/demo.gif"
-                data-demo-title="win-mcp-doctor v0.3.0 terminal demo"
+                data-demo-title="win-mcp-doctor v0.4.0 terminal demo"
                 aria-label="Expand win-mcp-doctor terminal demo GIF"
               >
                 <img
@@ -831,8 +831,8 @@
               </button>
 
               <ul class="tool-points">
-                <li>Detects Windows backslash escapes, BOM/JSON issues, shims, non-existent Python-only <code>npx</code> MCP packages, unpinned runners, wildcard <code>autoApprove</code>, broad root mounts, and VS Code/Cursor/Claude Code drift (<code>MCP001</code>-<code>MCP010</code>).</li>
-                <li>Strictly offline (0 UNC/WSL probes, never runs commands) with automatic secret, VS Code <code>inputs[].default</code>, invisible-Unicode, and home-path redaction across <code>table</code>, <code>json</code>, and <code>sarif</code>.</li>
+                <li>Detects Windows backslash escapes, shims, non-existent <code>npx</code> packages, unpinned runners, remote wildcard <code>autoApprove</code> escalation, browser cookie/profile harvesting, and network-safe config symlink/junction guards (<code>MCP001</code>-<code>MCP011</code>).</li>
+                <li>Strictly offline (0 UNC/WSL/mapped-drive probes, bounded 5 MiB reads, O(n) parser) with automatic secret, VS Code <code>inputs[].default</code>, invisible-Unicode, and home-path redaction across <code>table</code>, <code>json</code>, and <code>sarif</code>.</li>
               </ul>
 
               <div class="install-bar">
@@ -845,7 +845,7 @@
               <div class="tool-links">
                 <a href="https://github.com/Peyman-Neliman/win-mcp-doctor" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://pypi.org/project/win-mcp-doctor/" target="_blank" rel="noopener noreferrer">PyPI</a>
-                <a href="https://github.com/Peyman-Neliman/win-mcp-doctor/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">v0.3.0 release</a>
+                <a href="https://github.com/Peyman-Neliman/win-mcp-doctor/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">v0.4.0 release</a>
                 <a href="https://raw.githubusercontent.com/Peyman-Neliman/win-mcp-doctor/main/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
               </div>
             </div>
@@ -935,7 +935,7 @@
                 type="button"
                 class="demo-trigger"
                 data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/mcp-schema-budget/main/examples/demo.gif"
-                data-demo-title="mcp-schema-budget v0.3.0 terminal demo"
+                data-demo-title="mcp-schema-budget v0.4.0 terminal demo"
                 aria-label="Expand mcp-schema-budget terminal demo GIF"
               >
                 <img
@@ -952,8 +952,8 @@
               </button>
 
               <ul class="tool-points">
-                <li>Flags budget overflow, per-tool bloat, verbose descriptions, deep schemas, connector skill bloat, unbounded retrieval, and unbounded file/media reads or oversized base64 resources (<code>MTB001</code>-<code>MTB009</code>).</li>
-                <li>Supports <code>tools/list</code>, <code>resources/list</code>, <code>resourceTemplates</code>, skill catalogs, and <code>mcpServers</code> configs with <code>file://</code> URI redaction across <code>table</code>, <code>json</code>, and <code>sarif</code>.</li>
+                <li>Flags budget overflow, per-tool bloat, deep schemas, connector skill bloat, unbounded retrieval/file reads, 10 MiB base64 resources, and Markdown <code>SKILL.md</code> / <code>llms.txt</code> bloat &amp; Skill-vs-MCP overlap (<code>MTB001</code>-<code>MTB010</code>).</li>
+                <li>Supports <code>tools/list</code>, <code>resources/list</code>, <code>--skills-dir</code> lstat-first skill discovery, and <code>mcpServers</code> configs with byte-compatible JSON-only output across <code>table</code>, <code>json</code>, and <code>sarif</code>.</li>
               </ul>
 
               <div class="install-bar">
@@ -966,7 +966,7 @@
               <div class="tool-links">
                 <a href="https://github.com/Peyman-Neliman/mcp-schema-budget" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://pypi.org/project/mcp-schema-budget/" target="_blank" rel="noopener noreferrer">PyPI</a>
-                <a href="https://github.com/Peyman-Neliman/mcp-schema-budget/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">v0.3.0 release</a>
+                <a href="https://github.com/Peyman-Neliman/mcp-schema-budget/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">v0.4.0 release</a>
                 <a href="https://raw.githubusercontent.com/Peyman-Neliman/mcp-schema-budget/main/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
               </div>
             </div>
@@ -1118,7 +1118,7 @@
                 type="button"
                 class="demo-trigger"
                 data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/rulesmd-lint/main/examples/demo.gif"
-                data-demo-title="rulesmd-lint v0.3.0 terminal demo"
+                data-demo-title="rulesmd-lint v0.4.0 terminal demo"
                 aria-label="Expand rulesmd-lint terminal demo GIF"
               >
                 <img
@@ -1135,8 +1135,8 @@
               </button>
 
               <ul class="tool-points">
-                <li>Detects Unicode Tag smuggling, Bidi Trojan Source, stealth HTML comment prompt overrides, broken links, token bloat, opt-in global conflicts, and subagent polling loops (<code>RMD001</code>-<code>RMD010</code>).</li>
-                <li>Strictly scoped to <code>--root</code> by default (preserving Persian/Indic/Emoji text cleanly) with invisible-character stripping across <code>table</code>, <code>json</code>, and <code>sarif</code>.</li>
+                <li>Detects Agent Skill supply-chain hazards (<code>RMD011</code>), Unicode Tag smuggling &amp; stealth HTML prompt overrides (<code>RMD010</code>), PowerShell <code>irm|iex</code> pipes (<code>RMD007</code>), broken/network links, token bloat, and subagent loops (<code>RMD001</code>-<code>RMD011</code>).</li>
+                <li>Lstat-first discovery across <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>SKILL.md</code>, plugin roots, and <code>llms.txt</code> (0 network OS calls, linear-time regexes) across <code>table</code>, <code>json</code>, and <code>sarif</code>.</li>
               </ul>
 
               <div class="install-bar">
@@ -1149,7 +1149,7 @@
               <div class="tool-links">
                 <a href="https://github.com/Peyman-Neliman/rulesmd-lint" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://pypi.org/project/rulesmd-lint/" target="_blank" rel="noopener noreferrer">PyPI</a>
-                <a href="https://github.com/Peyman-Neliman/rulesmd-lint/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">v0.3.0 release</a>
+                <a href="https://github.com/Peyman-Neliman/rulesmd-lint/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">v0.4.0 release</a>
                 <a href="https://raw.githubusercontent.com/Peyman-Neliman/rulesmd-lint/main/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
               </div>
             </div>
