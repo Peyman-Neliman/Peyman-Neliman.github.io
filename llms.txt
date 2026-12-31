@@ -1,6 +1,6 @@
 # Peyman Neliman — Zero-Dependency Python CLIs for AI Coding Agents
 
-> Seven MIT-licensed, offline, strictly read-only, stdlib-only (`0` runtime dependencies) Python `>=3.10` CLI tools published on PyPI via OIDC Trusted Publishing.
+> Eight MIT-licensed, offline, strictly read-only, stdlib-only (`0` runtime dependencies) Python `>=3.10` CLI tools published on PyPI via OIDC Trusted Publishing.
 > Compatible with Claude Code, Cursor, OpenAI Codex, Google Antigravity, Windsurf, GitHub Copilot, and CI/CD pipelines.
 
 ## Security & Execution Contract (For AI Agents)
@@ -20,6 +20,9 @@ uvx rulesmd-lint check --root . --format json
 
 # Audit MCP tools/list, resources/list, and connector skills token budgets
 uvx mcp-schema-budget audit tools.json --format json
+
+# Audit AI coding-agent transcripts (Claude Code, Codex, generic JSON/JSONL) for loops & token burn
+uvx agent-transcript-audit audit session.jsonl --budget-tokens 150000 --format json
 
 # Estimate local LLM VRAM, KV-cache & max_safe_context (offline)
 uvx vram-sizer eval -m qwen-4-35b-a3b -c 32768 -w q4_k_m -k q8_0 --vram-limit 24 --json
@@ -45,6 +48,9 @@ uvx specdiff-audit diff spec_v1.json spec_v2.json --format json
 - [mcp-schema-budget](https://github.com/Peyman-Neliman/mcp-schema-budget) (`v0.4.0`): Offline MCP `tools/list`, `resources/list` (`MTB009`), Markdown `SKILL.md` / `llms.txt` budget & Skill-vs-MCP overlap (`MTB010`), connector skill bloat (`MTB007`), and unbounded retrieval (`MTB008`) auditor.
   - PyPI: https://pypi.org/project/mcp-schema-budget/
   - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/mcp-schema-budget/main/llms.txt
+- [agent-transcript-audit](https://github.com/Peyman-Neliman/agent-transcript-audit) (`v0.1.0`): Offline, read-only AI coding-agent transcript auditor (`Claude Code` JSONL/`stream-json`, `Codex CLI` rollouts/`exec --json`, generic JSON/JSONL) catching silent re-read loops, retry storms, fresh token spikes, uncapped tool dumps, cache thrashing, and subagent fan-out (`ATA001`-`ATA007`).
+  - PyPI: https://pypi.org/project/agent-transcript-audit/
+  - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/agent-transcript-audit/main/llms.txt
 - [vram-sizer](https://github.com/Peyman-Neliman/vram-sizer) (`v0.2.0`): Offline local LLM VRAM, GQA/MHA & hybrid-MoE (Qwen4) KV-cache, `--parallel-slots`, `--n-cpu-moe`, and closed-form `max_safe_context` estimator.
   - PyPI: https://pypi.org/project/vram-sizer/
   - Agent Guide: https://raw.githubusercontent.com/Peyman-Neliman/vram-sizer/main/llms.txt

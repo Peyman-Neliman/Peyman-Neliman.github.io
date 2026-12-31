@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Peyman Neliman: Seven zero-dependency Python CLIs for MCP diagnostics, local LLM VRAM sizing, JSON repair, agent rule linting, and deterministic auditing.">
+  <meta name="description" content="Peyman Neliman: Eight zero-dependency Python CLIs for MCP diagnostics, coding-agent transcript auditing, local LLM VRAM sizing, JSON repair, agent rule linting, and deterministic auditing.">
   <title>Peyman Neliman | Open-Source CLI Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2339c5cf' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='26' font-weight='700' fill='%2358a6ff'%3EPN%3C/text%3E%3C/svg%3E">
   <style>
@@ -707,7 +707,7 @@
         <span>Peyman Neliman</span>
       </a>
       <div class="nav-links">
-        <a href="#packages">Packages (7)</a>
+        <a href="#packages">Packages (8)</a>
         <a href="#agent-setup">AI Agents</a>
         <a href="llms.txt">llms.txt</a>
         <a href="#coming-next">Coming next</a>
@@ -739,7 +739,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="packages-heading">Published Python CLIs</h2>
-          <p class="section-note">7 live PyPI packages · stdlib-only · read-only by default · MIT · Python 3.10+</p>
+          <p class="section-note">8 live PyPI packages · stdlib-only · read-only by default · MIT · Python 3.10+</p>
         </div>
 
         <div id="agent-setup" class="agent-banner" aria-label="One-prompt setup for AI coding agents">
@@ -772,18 +772,18 @@
 
         <div class="filter-row">
           <div class="segmented" role="group" aria-label="Filter packages by category">
-            <button type="button" data-filter="all" aria-pressed="true">All (7)</button>
-            <button type="button" data-filter="mcp" aria-pressed="false">MCP &amp; Agents (3)</button>
+            <button type="button" data-filter="all" aria-pressed="true">All (8)</button>
+            <button type="button" data-filter="mcp" aria-pressed="false">MCP &amp; Agents (4)</button>
             <button type="button" data-filter="llm" aria-pressed="false">Local LLM (2)</button>
             <button type="button" data-filter="audit" aria-pressed="false">Audit &amp; DevSecOps (2)</button>
           </div>
           <div class="install-all-bar">
-            <span>Install all 7 CLIs</span>
+            <span>Install all 8 CLIs</span>
             <button
               type="button"
               class="copy-btn"
-              data-copy="pip install win-mcp-doctor vram-sizer mcp-schema-budget json-trunc-heal dotenv-drift-audit rulesmd-lint specdiff-audit"
-              aria-label="Copy pip install command for all 7 packages"
+              data-copy="pip install win-mcp-doctor vram-sizer mcp-schema-budget agent-transcript-audit json-trunc-heal dotenv-drift-audit rulesmd-lint specdiff-audit"
+              aria-label="Copy pip install command for all 8 packages"
             >
               <span class="copy-label">Copy bundle</span>
             </button>
@@ -1212,6 +1212,67 @@
                 <a href="https://pypi.org/project/specdiff-audit/" target="_blank" rel="noopener noreferrer">PyPI</a>
                 <a href="https://github.com/Peyman-Neliman/specdiff-audit/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer">v0.1.1 release</a>
                 <a href="https://raw.githubusercontent.com/Peyman-Neliman/specdiff-audit/main/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="mcp">
+            <div class="tool-body">
+              <div class="tool-header">
+                <h3 class="tool-title">
+                  <a href="https://github.com/Peyman-Neliman/agent-transcript-audit" target="_blank" rel="noopener noreferrer">agent-transcript-audit</a>
+                </h3>
+                <div class="badges">
+                  <a href="https://pypi.org/project/agent-transcript-audit/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/pypi/v/agent-transcript-audit?style=flat-square&amp;color=58a6ff&amp;labelColor=21262d" alt="agent-transcript-audit PyPI version" loading="lazy">
+                  </a>
+                  <a href="https://github.com/Peyman-Neliman/agent-transcript-audit/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/github/actions/workflow/status/Peyman-Neliman/agent-transcript-audit/ci.yml?style=flat-square&amp;label=CI&amp;labelColor=21262d" alt="agent-transcript-audit CI status" loading="lazy">
+                  </a>
+                </div>
+              </div>
+
+              <p class="tool-desc">
+                Offline, read-only CLI auditing AI coding-agent transcripts (Claude Code JSONL &amp; <code>stream-json</code>, Codex CLI rollouts &amp; <code>codex exec --json</code>, generic JSON/JSONL) for silent re-read loops, retry storms, fresh token spikes, uncapped tool dumps, and cache thrashing.
+              </p>
+
+              <button
+                type="button"
+                class="demo-trigger"
+                data-demo-src="https://raw.githubusercontent.com/Peyman-Neliman/agent-transcript-audit/main/examples/demo.gif"
+                data-demo-title="agent-transcript-audit v0.1.0 terminal demo"
+                aria-label="Expand agent-transcript-audit terminal demo GIF"
+              >
+                <img
+                  src="https://raw.githubusercontent.com/Peyman-Neliman/agent-transcript-audit/main/examples/demo.gif"
+                  alt="agent-transcript-audit terminal demo flagging ATA001-ATA005 re-read loops, retry storms, token burn spikes, and cache thrashing"
+                  width="820"
+                  height="440"
+                  loading="lazy"
+                >
+                <span class="demo-caption">
+                  <span>10s verbatim CLI demo</span>
+                  <span>Click to expand</span>
+                </span>
+              </button>
+
+              <ul class="tool-points">
+                <li>Seven deterministic rules (<code>ATA001</code>-<code>ATA007</code>) with Claude Code <code>message.id</code> deduplication, pagination-aware read tracking, <code>INCONCLUSIVE</code> guard on unreadable logs, and CI token budgets (<code>--budget-tokens</code>).</li>
+                <li>Strictly offline (Policy P1 zero network/UNC/WSL probes, bounded 25 MiB reads) with linear-time secret, Claude project folder, and home-path redaction across <code>table</code>, <code>json</code>, <code>md</code>, and <code>sarif</code>.</li>
+              </ul>
+
+              <div class="install-bar">
+                <code class="install-code"><span class="install-prompt" aria-hidden="true">$</span>pip install agent-transcript-audit</code>
+                <button type="button" class="copy-btn" data-copy="pip install agent-transcript-audit" aria-label="Copy pip install agent-transcript-audit">
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+
+              <div class="tool-links">
+                <a href="https://github.com/Peyman-Neliman/agent-transcript-audit" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://pypi.org/project/agent-transcript-audit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+                <a href="https://github.com/Peyman-Neliman/agent-transcript-audit/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">v0.1.0 release</a>
+                <a href="https://raw.githubusercontent.com/Peyman-Neliman/agent-transcript-audit/main/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
               </div>
             </div>
           </article>
